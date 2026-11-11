@@ -25,6 +25,18 @@ class ubuntudesktop::aspect::kubernetes (
     ['neat', 'who-can', 'sniff' ,'trace', 'df-pv', 'access-matrix' , 'node-admin' ,'spy', 'view-secret', 'ns', 'ctx' ]:
   }
 
+
+  #########################################################################
+  ### Telepresence
+
+  # due to https://github.com/telepresenceio/telepresence/issues/3992
+  exec { "curl -c -q -fL https://github.com/telepresenceio/telepresence/releases/latest/download/telepresence-linux-amd64 -o ${ubuntudesktop::cachedir}/telepresence && cp -f ${ubuntudesktop::cachedir}/telepresence /usr/local/bin/telepresence":
+    user   => 'root',
+    unless => "test -f ${ubuntudesktop::cachedir}/telepresence",
+    path   => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin',
+  }
+
+
   $k9s_file = 'k9s_Linux_amd64.tar.gz'
   githubreleases_download { "${ubuntudesktop::cachedir}/${k9s_file}":
     author            => 'derailed',
@@ -140,7 +152,4 @@ ${ubuntudesktop::user} ALL=(ALL) SETENV: NOPASSWD: /usr/local/bin/kubefwd *
     group => 'root',
     mode  => '0755',
   }
-
-  #$install_pipx_packages = ['yaookctl']
-  #ensure_resource('ubuntudesktop::helpers::pipx_install', $install_pipx_packages)
 }
