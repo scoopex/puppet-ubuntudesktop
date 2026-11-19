@@ -21,7 +21,7 @@ class ubuntudesktop::aspect::software (
     'dbeaver-ce'
   ],
   Boolean $nextcloud                 = true,
-  Boolean $virtualbox                = true,
+  Boolean $virtualbox                = false,
   Boolean $docker                    = true,
   Boolean $openvpn                   = true,
   Boolean $wireguard                 = true,
@@ -81,11 +81,12 @@ class ubuntudesktop::aspect::software (
     'xclip',
     'tree',
     'dialog',
-    'keepassxc-full',
+    'keepassxc',
     'wavemon',
-    'kooha',
+#    'kooha',
     'wakeonlan',
     'w3m',
+    'direnv',
     'xalan',
     'xsel',
     'qmmp',
@@ -208,7 +209,7 @@ class ubuntudesktop::aspect::software (
   ### Openstack
 
   $install_openstack_packages = [
-    'python3-openstackclient', 'python3-octaviaclient', 'python3-keystoneclient', 'python3-osc-placement',
+    'python3-openstackclient', 'python3-octaviaclient', 'python3-keystoneclient', 'python3-osc-placement', 'python3-barbicanclient',
     'python-openstackclient-doc', 'python-octaviaclient-doc', 'python-keystoneclient-doc', 'python-osc-placement-doc'
   ]
 
@@ -385,18 +386,6 @@ class ubuntudesktop::aspect::software (
     require => Package['vim']
   }
 
-  #########################################################################
-  ### Telepresence
-
-  # due to https://github.com/telepresenceio/telepresence/issues/3992
-  alternatives { 'sudo':
-    path    => '/usr/bin/sudo.ws',
-  }
-  exec { "curl -c -q -fL https://github.com/telepresenceio/telepresence/releases/latest/download/telepresence-linux-amd64 -o ${ubuntudesktop::cachedir}/telepresence && cp -f ${ubuntudesktop::cachedir}/telepresence /usr/local/bin/telepresence":
-    user   => 'root',
-    unless => "test -f ${ubuntudesktop::cachedir}/telepresence",
-    path   => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin',
-  }
 
   #########################################################################
   ### SPOTIFY
@@ -484,7 +473,7 @@ class ubuntudesktop::aspect::software (
     owner   => 'root',
     group   => 'root',
     mode    => '0755',
-    require => Exec['k9s_install']
+    require => Exec['logcli_install']
   }
 
   $rustdesk_file="${ubuntudesktop::cachedir}/rustdesk.deb"
@@ -502,7 +491,7 @@ class ubuntudesktop::aspect::software (
   -> package { 'rustdesk':
     ensure   => installed,
     provider => 'dpkg',
-    source   => "${ubuntudesktop::cachedir}/${rustdesk_file}",
+    source   => "${rustdesk_file}",
   }
   -> service { 'rustdesk':
     ensure => 'stopped',
