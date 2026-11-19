@@ -18,7 +18,7 @@ class ubuntudesktop::aspect::base (){
       group   => 'root',
       mode    => '0644',
       content => "
-* */3 * * * ${ubuntudesktop::user} find /home/${ubuntudesktop::user}/Downloads -maxdepth 1 -type d -mtime +30  -exec rm -rvf {} + 2>&1|logger -t home-download-cleanup
+* */3 * * * ${ubuntudesktop::user} find /home/${ubuntudesktop::user}/Downloads -maxdepth 1 -mtime +30  -exec rm -rvf {} + 2>&1|logger -t home-download-cleanup
       "
    }
 
