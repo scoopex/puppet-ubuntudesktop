@@ -48,6 +48,7 @@ class ubuntudesktop::aspect::software (
     recurse => remote,
     require => File['/opt/ubuntudesktop/']
   }
+
   #########################################################################
 
   $pg_packages = [
@@ -412,6 +413,16 @@ class ubuntudesktop::aspect::software (
 
   ubuntudesktop::helpers::snap_install { $ide_snaps:
     extra_args => '--classic'
+  }
+
+  ubuntudesktop::helpers::snap_install {'rustup':
+    extra_args => '--classic'
+  }
+  -> exec { 'rustup-distr':
+    user        => $ubuntudesktop::user,
+    refreshonly => true,
+    command     => "rustup default stable",
+    path        => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin',
   }
 
   githubreleases_download { "${ubuntudesktop::cachedir}/gitui-linux-x86_64.tar.gz":
