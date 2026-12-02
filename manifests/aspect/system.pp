@@ -171,8 +171,9 @@ class ubuntudesktop::aspect::system(
     ensure => installed,
   }
   exec { 'start etckeeper':
-    command => 'etckeeper init && etckeeper commit "Inital checkin"',
+    command => 'etckeeper init && git config commit.gpgsign false && etckeeper commit "Inital checkin"',
     path    => ['/usr/bin', '/bin'],
+    cwd     => '/etc',
     unless  => 'test -f /etc/.etckeeper',
     require => Package['etckeeper'],
   }
