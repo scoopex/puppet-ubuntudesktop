@@ -100,6 +100,7 @@ class ubuntudesktop::aspect::software (
     '7zip-rar',
     '7zip',
     'unace',
+    'pre-commit',
     'unrar',
     'zip',
     'unzip',
