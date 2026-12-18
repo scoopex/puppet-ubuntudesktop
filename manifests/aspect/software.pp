@@ -121,6 +121,7 @@ class ubuntudesktop::aspect::software (
     'rsync',
     'default-jdk', 'maven', 'visualvm', 'icedtea-netx',
     'git', 'git-man', 'tig', 'diffutils', 'diffstat', 'myrepos', 'git-review',
+    'quilt',
     'flameshot',
     'vlc',
     'curl', 'wget',
@@ -413,6 +414,10 @@ class ubuntudesktop::aspect::software (
 
 
   ubuntudesktop::helpers::snap_install { $ide_snaps:
+    extra_args => '--classic'
+  }
+
+  ubuntudesktop::helpers::snap_install { "go":
     extra_args => '--classic'
   }
 
